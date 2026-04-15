@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Prithvinath M | Video Editor Portfolio</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafd;
+            color: #0a1e3c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1.5rem 1.8rem;
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            background: white;
+            border-radius: 80px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+            padding: 0.8rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #eef2f8;
+            backdrop-filter: blur(2px);
+            position: sticky;
+            top: 1rem;
+            z-index: 100;
+            background: rgba(255,255,255,0.96);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #1e2a5e, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #1f2a48;
+            transition: 0.2s;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-links a i {
+            font-size: 0.9rem;
+            color: #3b82f6;
+        }
+
+        .nav-links a:hover {
+            color: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        @media (max-width: 780px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+                margin-top: 0.8rem;
+                border-top: 1px solid #e2edf7;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .navbar {
+                flex-wrap: wrap;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* sections */
+        .section {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 2rem 2rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+            border: 1px solid #eef3fc;
+            transition: all 0.2s;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #3b82f6;
+            padding-left: 1.2rem;
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #0a192f 0%, #102b47 100%);
+            color: white;
+            border-radius: 2rem;
+            padding: 2.5rem 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1.2rem;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.08);
+            padding: 0.9rem 1.2rem;
+            border-radius: 2rem;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            border: 1px solid #eef2f8;
+            transition: 0.25s ease;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+        }
+
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 28px -12px rgba(0,0,0,0.12);
+            border-color: #cde0f0;
+        }
+
+        .video-preview {
+            background: linear-gradient(135deg, #1a2a3a, #0f1a24);
+            aspect-ratio: 16/9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .play-icon {
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .video-card:hover .play-icon {
+            background: #3b82f6;
+            transform: scale(1.02);
+        }
+
+        .badge {
+            background: #eef2ff;
+            color: #1e40af;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 780px) {
+            .two-col-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            color: #5b6e8c;
+            border-top: 1px solid #e2edf7;
+        }
+
+        .btn-note {
+            background: #fef7e0;
+            border-left: 4px solid #f5b042;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .video-link {
+            display: inline-block;
+            margin: 0.5rem 1rem 1rem;
+            background: #3b82f6;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .video-link:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-film"></i> Prithvi Edits</div>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
+            <li><a href="#portfolio"><i class="fas fa-video"></i> Portfolio</a></li>
+            <li><a href="#skills"><i class="fas fa-cogs"></i> Skills</a></li>
+            <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME Section -->
+    <section id="home">
+        <div class="hero">
+            <h1>Prithvinath M</h1>
+            <div class="tagline" style="font-size:1.2rem; margin: 0.6rem 0 1rem; border-left:3px solid #3b82f6; padding-left:1rem;">🎬 Video Editor | 📸 Content Creator | 💻 BCA (Honors) Student</div>
+            <div class="contact-bar">
+                <span><i class="fas fa-phone-alt"></i> +91 7356719802</span>
+                <span><i class="fas fa-envelope"></i> prithvinath.m200@gmail.com</span>
+                <a href="http://www.linkedin.com/in/prithvinath" target="_blank" style="color:white;"><i class="fab fa-linkedin"></i> linkedin.com/in/prithvinath</a>
+            </div>
+            <div class="contact-bar" style="background: none; padding-left:0; margin-top: 5px;">
+                <span><i class="fas fa-map-marker-alt"></i> Dev Sanskriti Vishwavidyalaya, Haridwar</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT Section -->
+    <section id="about">
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-user-astronaut"></i> About Me
+            </div>
+            <p style="font-size: 1.05rem; margin-bottom: 1rem;">Creative video editor with experience editing <strong>50+ short-form videos</strong> (Reels, gaming, vlogs, event clips) for personal projects, friends, and clients. Earned up to <strong>₹10,000</strong> through freelance reel editing. Skilled in transitions, sound design, pacing, and social media strategies to boost engagement.</p>
+            <p>🎯 Currently pursuing BCA (Honors) and looking for opportunities in video production, digital marketing, or creative agencies. Passionate about storytelling through fast-paced edits and color grading.</p>
+            <div style="margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 10px;">
+                <span class="badge"><i class="fas fa-scroll"></i> 50+ Edits</span>
+                <span class="badge"><i class="fas fa-trophy"></i> ₹10k+ Freelance</span>
+                <span class="badge"><i class="fas fa-cut"></i> CapCut Pro</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO Section (Video Gallery) -->
+    <section id="portfolio">
+        <div class="section">
+            <div class="section-title">
+                <i class="fas fa-photo-video"></i> Video Portfolio
+            </div>
+            <p style="margin-bottom: 1.2rem;">👇 Browse my latest edits – click "Watch Video" to view each project directly.</p>
+            <div class="video-grid" id="videoGrid"></div>
+            <div class="btn-note">
+                <i class="fas fa-info-circle"></i> <strong>Note:</strong> All videos are hosted on Google Drive. Make sure each file is shared as "Anyone with the link can view".
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS + Experience combined row -->
+    <section id="skills">
+        <div class="two-col-grid">
+            <div class="section" style="margin-bottom:0;">
+                <div class="section-title" style="font-size:1.5rem;"><i class="fas fa-tools"></i> Tools & Platforms</div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                    <span class="badge"><i class="fas fa-cut"></i> CapCut</span>
+                    <span class="badge"><i class="fas fa-paintbrush"></i> Canva</span>
+                    <span class="badge"><i class="fab fa-pinterest"></i> Pinterest</span>
+                    <span class="badge"><i class="fab fa-microsoft"></i> MS Word</span>
+                    <span class="badge"><i class="fas fa-chalkboard"></i> PowerPoint</span>
+                    <span class="badge"><i class="fab fa-wordpress"></i> WordPress</span>
+                </div>
+                <div class="section-title" style="font-size:1.5rem; margin-top:2rem;"><i class="fas fa-brain"></i> Soft Skills</div>
+                <div style="display:flex; flex-wrap:wrap; gap:12px;">
+                    <span class="badge">✨ Creativity</span>
+                    <span class="badge">🔄 Adaptability</span>
+                    <span class="badge">🤝 Teamwork</span>
+                    <span class="badge">📊 Social Media Strategy</span>
+                    <span class="badge">🎯 Audience Growth</span>
+                    <span class="badge">⏱️ Time Management</span>
+                </div>
+            </div>
+
+            <div class="section" style="margin-bottom:0;">
+                <div class="section-title" style="font-size:1.5rem;"><i class="fas fa-briefcase"></i> Experience</div>
+                <div style="background:#f5f9ff; border-radius:1rem; padding:1rem;">
+                    <strong>Freelance Video Editor & Content Creator</strong> (Self-employed)<br>
+                    ✦ 50+ short-form videos (Reels, gaming & personal projects)<br>
+                    ✦ Earned up to ₹10,000 through freelance reel editing<br>
+                    ✦ Transitions, SFX, pacing → higher engagement<br>
+                    ✦ Thumbnails + content planning for reach<br>
+                </div>
+                <div class="section-title" style="font-size:1.3rem; margin-top:1rem;"><i class="fas fa-star"></i> Featured Project</div>
+                <div style="background:#f5f9ff; border-radius:1rem; padding:1rem;">
+                    <strong>Digital Marketing For Local Business</strong><br>
+                    Tools: Canva, CapCut, Pinterest — 50+ reels & gaming edits optimized for engagement.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education & Certifications + Languages -->
+    <div class="two-col-grid">
+        <div class="section">
+            <div class="section-title"><i class="fas fa-graduation-cap"></i> Education</div>
+            <table style="width:100%; border-collapse: collapse;">
+                <thead><tr style="border-bottom:1px solid #cbdde9;"><th style="text-align:left; padding:6px 0;">Degree</th><th>Institute</th><th>Score</th><th>Year</th></tr></thead>
+                <tbody>
+                    <tr><td style="padding:8px 0;">BCA (Honors)</td><td>Dev Sanskriti Vishwavidyalaya</td><td>6.80 CGPA</td><td>2024-2028</td></tr>
+                    <tr><td style="padding:8px 0;">Vocational Higher Secondary</td><td>Kozhikode Rahmania VHSE</td><td>60%</td><td>2024</td></tr>
+                    <tr><td style="padding:8px 0;">High School</td><td>St. Joseph's Boys</td><td>83.33%</td><td>2022</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="section">
+            <div class="section-title"><i class="fas fa-certificate"></i> Certifications</div>
+            <ul style="margin-left:1.2rem;">
+                <li>On The Job Training Program – 2023</li>
+                <li>Hair Donation, Kerala Hair Donations – 2023</li>
+                <li>Freelance portfolio: 50+ published edits</li>
+            </ul>
+            <div class="section-title" style="margin-top:1.2rem;"><i class="fas fa-language"></i> Languages</div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <span class="badge">🇬🇧 English (Upper Intermediate)</span>
+                <span class="badge">🇮🇳 മലയാളം (Fluent)</span>
+                <span class="badge">🇮🇳 हिंदी (Intermediate)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT Section -->
+    <section id="contact">
+        <div class="section" style="text-align: center;">
+            <div class="section-title" style="justify-content: center; border-left: none; border-bottom: 2px solid #3b82f6; display: inline-flex;">📬 Let's Connect</div>
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin: 1.5rem 0 0.5rem;">
+                <a href="mailto:prithvinath.m200@gmail.com" style="background:#eef2ff; padding: 10px 22px; border-radius: 40px; text-decoration: none; color:#1e3a8a; font-weight:500;"><i class="fas fa-envelope"></i> prithvinath.m200@gmail.com</a>
+                <a href="tel:+917356719802" style="background:#eef2ff; padding: 10px 22px; border-radius: 40px; text-decoration: none; color:#1e3a8a;"><i class="fas fa-phone-alt"></i> +91 7356719802</a>
+                <a href="http://www.linkedin.com/in/prithvinath" target="_blank" style="background:#eef2ff; padding: 10px 22px; border-radius: 40px; text-decoration: none; color:#1e3a8a;"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            </div>
+            <p style="margin-top: 1rem;">Open for freelance projects, collaborations, and full-time roles in editing & content creation.</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2025 Prithvinath M — Video Editor Portfolio | Built with <i class="fas fa-heart" style="color:#e11d48;"></i> | All works owned by creator
+    </footer>
+</div>
+
+<script>
+    // Video data with names and their direct Google Drive links
+    const videosData = [
+        { name: "Along the way", link: "https://drive.google.com/file/d/1wD7NEI-pTAxHc4zhTzBNekRcNl83ylEG/view?usp=drive_link" },
+        { name: "Collage", link: "https://drive.google.com/file/d/1QCnpmLeoi0dmXsQkaaSAmRidvRVqrvKq/view?usp=drive_link" },
+        { name: "Family", link: "https://drive.google.com/file/d/10SAVBGTE_S6njh1xeUFyMjDJRQojfLRN/view?usp=drive_link" },
+        { name: "Farewell", link: "https://drive.google.com/file/d/1zZM-Hv45zjB4lG29T_G_sspaxrJ0D-Ak/view?usp=drive_link" },
+        { name: "Himachal trip", link: "https://drive.google.com/file/d/1gYfGjnuK7dpRFN6xz10PrmxcVt5cW21E/view?usp=drive_link" },
+        { name: "Jeep", link: "https://drive.google.com/file/d/1bmjQRtoj4MXMZULv1m58Mt1cCjgG2eYn/view?usp=drive_link" },
+        { name: "Last day", link: "https://drive.google.com/file/d/1haZuyamY8SDKI1zY1vdEUsuEqfzp8wNM/view?usp=drive_link" },
+        { name: "Onam", link: "https://drive.google.com/file/d/1-awGVOuCdZGFjiaNMVHeq5bYondt323A/view?usp=drive_link" },
+        { name: "Rahmaniya", link: "https://drive.google.com/file/d/13BOxz_OiiaK-gQ8MdEvnbOc0wb_ozNQj/view?usp=drive_link" },
+        { name: "Rajdoot", link: "https://drive.google.com/file/d/13BOxz_OiiaK-gQ8MdEvnbOc0wb_ozNQj/view?usp=drive_link" },
+        { name: "School trip", link: "https://drive.google.com/file/d/1tve1fDnfmKuPORuz2K_56w1O7bPmbvCC/view?usp=drive_link" },
+        { name: "Sea", link: "https://drive.google.com/file/d/1lFCAaBTiBt_kRNQqEeDalHIyRNKeeUdE/view?usp=drive_link" },
+        { name: "Tour", link: "https://drive.google.com/file/d/1RHE06VrzIOrp1ZVjYC-GKrydQgq5JjrY/view?usp=drive_link" },
+        { name: "Trip", link: "https://drive.google.com/file/d/1t3z6iAHf8CsxfoTkh7W7P8mqMG8XGfu2/view?usp=drive_link" }
+    ];
+
+    // Main folder link (My works)
+    const mainFolderLink = "https://drive.google.com/drive/folders/1srFBjA6mvbhXvRgt0oxFXVanYLBvG0Hq?usp=drive_link";
+    
+    const gridContainer = document.getElementById('videoGrid');
+    
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+    
+    if (gridContainer) {
+        videosData.forEach(video => {
+            const card = document.createElement('div');
+            card.className = 'video-card';
+            let displayName = video.name;
+            if (displayName.length > 28) displayName = displayName.slice(0, 25) + '…';
+            
+            card.innerHTML = `
+                <div class="video-preview">
+                    <span class="play-icon"><i class="fas fa-play"></i> Watch Now</span>
+                </div>
+                <h3 style="margin:0.8rem 1rem 0.2rem; font-size:1rem;">🎬 ${escapeHtml(displayName)}</h3>
+                <p style="margin:0 1rem 0.2rem; font-size:0.75rem; color:#6c86a3;">Video Edit</p>
+                <a href="${video.link}" target="_blank" class="video-link"><i class="fas fa-external-link-alt"></i> Watch Video</a>
+            `;
+            gridContainer.appendChild(card);
+        });
+        
+        // Extra card: full drive overview (My works folder)
+        const extraCard = document.createElement('div');
+        extraCard.className = 'video-card';
+        extraCard.style.background = '#fefce8';
+        extraCard.innerHTML = `
+            <div class="video-preview" style="background:#e2edf7;">
+                <span style="background:#2563eb; padding:10px 18px; border-radius:40px; color:white; display:inline-flex; align-items:center; gap:8px;"><i class="fas fa-folder-open"></i> All Edits</span>
+            </div>
+            <h3 style="margin:0.8rem 1rem;">📀 Complete Google Drive Archive</h3>
+            <p>14+ raw & final edits (reels, trips, events, collage)</p>
+            <a href="${mainFolderLink}" target="_blank" class="video-link" style="background:#4b5563;"><i class="fas fa-drive"></i> Open "My Works" Folder</a>
+            <p style="font-size:0.7rem; margin:0.5rem 1rem 1rem; color:#6c86a3;">All videos are shared with "Anyone with link can view"</p>
+        `;
+        gridContainer.appendChild(extraCard);
+    }
+
+    // Mobile menu toggle
+    const toggleBtn = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    if(toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('show');
+        });
+    }
+    
+    // smooth scroll for anchor links
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            if(targetElement) {
+                e.preventDefault();
+                targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                if(navLinks.classList.contains('show')) navLinks.classList.remove('show');
+            }
+        });
+    });
+</script>
+</body>
+</html>
